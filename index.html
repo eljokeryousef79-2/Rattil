@@ -716,6 +716,224 @@
       }
     }
 
+    /* ==================== INDEXED ORNATE MUSHAF (المصحف المفهرس — Rattil Palette) ==================== */
+    .mushaf-indexed-shell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      width: 100%;
+      max-width: 740px;
+      min-height: 100%;
+      margin: 0 auto;
+    }
+    .mushaf-opening-page {
+      max-width: 580px !important;
+      margin-left: auto !important;
+      margin-right: auto !important;
+    }
+    .mushaf-opening-page .mushaf-ornate-inner {
+      padding: 24px 28px 28px;
+    }
+    .mushaf-opening-page #mushaf-page-content {
+      font-size: 27px !important;
+      line-height: 2.38 !important;
+    }
+
+    /* Ornate patterned frame around the Quran page */
+    .mushaf-ornate-outer {
+      position: relative;
+      padding: 7px;
+      border-radius: 6px;
+      background:
+        repeating-linear-gradient(45deg, rgba(27, 67, 50, 0.22) 0px, rgba(27, 67, 50, 0.22) 3px, rgba(181, 148, 81, 0.22) 3px, rgba(181, 148, 81, 0.22) 6px);
+      border: 1.5px solid #B59451;
+      box-shadow: 0 6px 24px rgba(20, 58, 49, 0.08);
+    }
+    .dark .mushaf-ornate-outer {
+      background:
+        repeating-linear-gradient(45deg, rgba(196, 162, 89, 0.18) 0px, rgba(196, 162, 89, 0.18) 3px, rgba(27, 67, 50, 0.35) 3px, rgba(27, 67, 50, 0.35) 6px);
+      border-color: rgba(212, 180, 106, 0.58);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.4);
+    }
+    .mushaf-ornate-inner {
+      position: relative;
+      background-color: #FCF7EB;
+      border: 1.5px solid #1B4332;
+      border-radius: 3px;
+      padding: 16px 20px 18px;
+      box-shadow: inset 0 0 0 2px #FCF7EB, inset 0 0 0 3px rgba(181, 148, 81, 0.55);
+    }
+    .dark .mushaf-ornate-inner {
+      background-color: #0F1C18;
+      border-color: rgba(212, 180, 106, 0.52);
+      box-shadow: inset 0 0 0 2px #0F1C18, inset 0 0 0 3px rgba(212, 180, 106, 0.22);
+    }
+    /* Four tiny geometric emerald/gold corner diamonds */
+    .mushaf-orn-corner {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      background: #1B4332;
+      border: 1.5px solid #E2C783;
+      transform: rotate(45deg);
+      z-index: 3;
+    }
+    .dark .mushaf-orn-corner {
+      background: #D4B46A;
+      border-color: #0F1C18;
+    }
+    .mushaf-orn-tr { top: -5px; right: -5px; }
+    .mushaf-orn-tl { top: -5px; left: -5px; }
+    .mushaf-orn-br { bottom: -5px; right: -5px; }
+    .mushaf-orn-bl { bottom: -5px; left: -5px; }
+
+    /* Side Margin Hizb/Sajdah Pill */
+    .mushaf-margin-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .mushaf-margin-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid rgba(181, 148, 81, 0.6);
+      background: rgba(181, 148, 81, 0.14);
+      color: #1B4332;
+    }
+    .dark .mushaf-margin-tag {
+      color: #E8CF8E;
+      background: rgba(196, 162, 89, 0.14);
+      border-color: rgba(196, 162, 89, 0.45);
+    }
+
+    /* Classic Illuminated Surah Banner with two side circles (ترتيبها / آياتها) */
+    .mushaf-surah-cartouche {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin: 14px auto 10px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: linear-gradient(90deg, rgba(27, 67, 50, 0.08) 0%, rgba(246, 234, 200, 0.92) 18%, #FBF4DF 50%, rgba(246, 234, 200, 0.92) 82%, rgba(27, 67, 50, 0.08) 100%);
+      border: 1.4px solid #B59451;
+      box-shadow: inset 0 0 0 2px rgba(252, 247, 235, 0.72), inset 0 0 0 2.8px rgba(27, 67, 50, 0.25);
+    }
+    .dark .mushaf-surah-cartouche {
+      background: linear-gradient(90deg, rgba(196, 162, 89, 0.08) 0%, rgba(27, 67, 50, 0.35) 50%, rgba(196, 162, 89, 0.08) 100%);
+      border-color: rgba(212, 180, 106, 0.62);
+      box-shadow: none;
+    }
+    .mushaf-surah-meta-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      border: 1.3px solid #1B4332;
+      background: #FCF7EB;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.1;
+      shrink: 0;
+      flex-shrink: 0;
+    }
+    .dark .mushaf-surah-meta-circle {
+      border-color: rgba(212, 180, 106, 0.65);
+      background: #13231E;
+    }
+    .mushaf-surah-meta-circle .mc-lbl {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #B48A3E;
+    }
+    .mushaf-surah-meta-circle .mc-val {
+      font-family: 'Amiri', serif;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1B4332;
+    }
+    .dark .mushaf-surah-meta-circle .mc-val {
+      color: #F2DCA0;
+    }
+    .mushaf-surah-cartouche-box {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 10px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+    .mushaf-surah-cartouche-title {
+      font-family: 'Amiri', 'Noto Naskh Arabic', serif;
+      font-size: 1.42rem;
+      font-weight: 700;
+      color: #143A31;
+      text-align: center;
+    }
+    .dark .mushaf-surah-cartouche-title {
+      color: #F2DCA0;
+    }
+
+    @media (max-width: 767px) {
+      .mushaf-ornate-outer {
+        padding: 5px !important;
+        border-radius: 5px !important;
+      }
+      .mushaf-ornate-inner {
+        padding: 12px 11px 14px !important;
+      }
+      .mushaf-orn-corner {
+        width: 9px !important;
+        height: 9px !important;
+      }
+      .mushaf-orn-tr { top: -4px !important; right: -4px !important; }
+      .mushaf-orn-tl { top: -4px !important; left: -4px !important; }
+      .mushaf-orn-br { bottom: -4px !important; right: -4px !important; }
+      .mushaf-orn-bl { bottom: -4px !important; left: -4px !important; }
+      .mushaf-surah-cartouche {
+        padding: 4px 6px !important;
+        margin: 8px auto 8px !important;
+      }
+      .mushaf-surah-meta-circle {
+        width: 36px !important;
+        height: 36px !important;
+      }
+      .mushaf-surah-meta-circle .mc-lbl {
+        font-size: 7.5px !important;
+      }
+      .mushaf-surah-meta-circle .mc-val {
+        font-size: 11px !important;
+      }
+      .mushaf-surah-cartouche-title {
+        font-size: 1.12rem !important;
+      }
+      .mushaf-opening-page {
+        max-width: 100% !important;
+      }
+      .mushaf-opening-page .mushaf-ornate-inner {
+        padding: 18px 14px 20px !important;
+      }
+      .mushaf-opening-page #mushaf-page-content {
+        font-size: 21.5px !important;
+        line-height: 2.22 !important;
+      }
+    }
+
     /* iOS Safe Area support for installed PWA */
     #bottom-nav-bar {
       height: calc(68px + env(safe-area-inset-bottom, 0px));
@@ -724,6 +942,18 @@
     @media (max-width: 767px) {
       #bottom-save-bar {
         bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      /* Ensure Mushaf running header & footer stay crisp & non-wrapping on narrow phones */
+      .mushaf-clean-header-text {
+        font-size: 0.78rem !important;
+        white-space: nowrap !important;
+      }
+      .mushaf-footer-ornament svg {
+        width: 24px !important;
+        height: 16px !important;
+      }
+      .mushaf-page-num-box {
+        font-size: 0.85rem !important;
       }
     }
   </style>
@@ -869,6 +1099,21 @@
                   <span>الفحمي الليلي</span>
                   <span class="flex items-center gap-0.5"><i class="w-3 h-3 rounded-full bg-[#1C1E22] border border-stone-500"></i><i class="w-3 h-3 rounded-full bg-[#D1AE62]"></i></span>
                 </button>
+              </div>
+            </div>
+            <div class="relative pt-1 mt-1 border-t border-stone-200/70 dark:border-nightBorder/70">
+              <button id="about-submenu-btn" type="button" class="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl hover:bg-stone-100 dark:hover:bg-nightBorder/40 transition">
+                <span class="flex items-center gap-2 text-xs font-bold text-stone-700 dark:text-stone-200">
+                  <svg class="w-3.5 h-3.5 text-emeraldDeep dark:text-goldMuted" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 11v5m0-8h.01"/></svg>
+                  حول
+                </span>
+                <svg class="w-3.5 h-3.5 text-stone-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+              </button>
+              <div id="about-submenu" class="hidden sm:absolute sm:bottom-0 sm:left-full sm:ml-2 mt-1 sm:mt-0 w-full sm:w-60 bg-white dark:bg-nightCard border border-stone-200 dark:border-nightBorder rounded-2xl shadow-lg p-3 space-y-1.5 text-[11px] leading-relaxed text-stone-500 dark:text-stone-400 z-50">
+                <div class="font-bold text-emeraldDeep dark:text-goldMuted">مصادر القرآن والتفسير</div>
+                <div>النص العثماني: Tanzil.net / AlQuran Cloud (احتياطي: Quran.com)</div>
+                <div>التفسير: الميسّر (مجمع الملك فهد) • الوسيط • البغوي</div>
+                <div id="offline-mushaf-status" class="pt-1.5 mt-1 border-t border-stone-200/70 dark:border-nightBorder/70 font-semibold text-emeraldDeep dark:text-goldMuted">المصحف بدون نت: جاري الفحص...</div>
               </div>
             </div>
           </div>
@@ -1508,8 +1753,11 @@
         <button id="mushaf-info-btn" title="معلومات القراءة" class="w-9 h-9 rounded-xl border border-stone-200 dark:border-nightBorder flex items-center justify-center text-emeraldDeep dark:text-goldMuted hover:bg-stone-100 dark:hover:bg-nightBorder/50 transition" aria-label="معلومات">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 11v5m0-8h.01"/></svg>
         </button>
-        <div id="mushaf-info-popover" class="hidden fixed sm:absolute left-3 sm:left-0 top-16 sm:top-12 max-w-[260px] whitespace-nowrap bg-white dark:bg-nightCard border border-goldMuted/50 rounded-xl shadow-lg px-3.5 py-2 text-xs font-semibold text-stone-700 dark:text-stone-200 z-60">
-          اضغط على أي آية لعرض تفسيرها
+        <div id="mushaf-info-popover" class="hidden fixed sm:absolute left-3 sm:left-0 top-16 sm:top-12 w-[250px] bg-white dark:bg-nightCard border border-goldMuted/50 rounded-xl shadow-lg px-3.5 py-2.5 text-xs text-stone-700 dark:text-stone-200 z-60 space-y-1.5">
+          <div class="font-semibold">اضغط على أي آية لعرض تفسيرها</div>
+          <div class="pt-1.5 border-t border-stone-200/70 dark:border-nightBorder/70 text-[10.5px] leading-relaxed text-stone-500 dark:text-stone-400">
+            النص: Tanzil.net / AlQuran Cloud<br/>الاحتياطي: Quran.com • التفسير: الميسّر، الوسيط، البغوي
+          </div>
         </div>
         <div dir="ltr" class="hidden md:flex items-center gap-1 bg-stone-100 dark:bg-nightBg px-2 py-1 rounded-xl border border-stone-200 dark:border-nightBorder">
           <button id="mushaf-font-dec" class="w-6 h-6 rounded hover:bg-stone-200 dark:hover:bg-nightBorder text-xs font-bold">A-</button>
@@ -1518,40 +1766,53 @@
       </div>
     </div>
 
-    <!-- Scrollable Swipeable Mushaf Page Body -->
-    <div id="mushaf-scroll-area" class="flex-1 overflow-y-auto overflow-x-hidden px-2 sm:px-6 py-2 sm:py-4 cursor-grab active:cursor-grabbing">
-      <div class="max-w-2xl mx-auto min-h-full flex flex-col">
-        <div id="mushaf-loading" class="hidden text-center py-16 text-sm text-stone-500 dark:text-stone-400">جاري فتح الصفحة...</div>
-        <div id="mushaf-error" class="hidden text-center py-10 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 rounded-2xl p-4 text-sm text-amber-800 dark:text-amber-200"></div>
+    <!-- Scrollable Swipeable Mushaf Page Body (Indexed Ornate Style) -->
+    <div id="mushaf-scroll-area" class="flex-1 overflow-y-auto overflow-x-hidden px-1.5 sm:px-5 py-2 sm:py-4 cursor-grab active:cursor-grabbing">
+      <div class="mushaf-indexed-shell">
+        <!-- Main Framed Mushaf Page -->
+        <div class="w-full min-w-0 flex flex-col">
+          <div id="mushaf-loading" class="hidden text-center py-16 text-sm text-stone-500 dark:text-stone-400">جاري فتح الصفحة...</div>
+          <div id="mushaf-error" class="hidden text-center py-10 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 rounded-2xl p-4 text-sm text-amber-800 dark:text-amber-200"></div>
 
-        <!-- Clean Full-Page Classic Mushaf Layout -->
-        <div id="mushaf-page-frame" class="mushaf-clean-page flex-1 transition-all duration-200 will-change-transform">
-          <!-- Minimal Running Header: Right = الجزء، Left = اسم السورة -->
-          <div class="flex items-center justify-between gap-4 pb-5 pt-1">
-            <span id="mushaf-running-juz" class="mushaf-clean-header-text">الجزء ١</span>
-            <span id="mushaf-running-surah" class="mushaf-clean-header-text">الفاتحة</span>
-          </div>
+          <div id="mushaf-page-frame" class="mushaf-clean-page w-full transition-all duration-200 will-change-transform !px-1 sm:!px-3">
+            <!-- Top Running Header Above Ornate Frame: Right = الجزء، Left = اسم السورة -->
+            <div class="flex items-center justify-between gap-4 pb-2 px-1">
+              <span id="mushaf-running-juz" class="mushaf-clean-header-text">الجزء ١</span>
+              <span id="mushaf-running-surah" class="mushaf-clean-header-text">سُورَةُ ٱلْفَاتِحَةِ</span>
+            </div>
 
-          <!-- Pure Quran Text Area -->
-          <div id="mushaf-page-content" class="flex-1 font-quran text-justify leading-[2.38] text-[#141414] dark:text-stone-100 select-text" style="font-size: 27px; text-align-last: center;"></div>
+            <!-- Ornate Patterned Double Frame -->
+            <div class="mushaf-ornate-outer">
+              <span class="mushaf-orn-corner mushaf-orn-tr" aria-hidden="true"></span>
+              <span class="mushaf-orn-corner mushaf-orn-tl" aria-hidden="true"></span>
+              <span class="mushaf-orn-corner mushaf-orn-br" aria-hidden="true"></span>
+              <span class="mushaf-orn-corner mushaf-orn-bl" aria-hidden="true"></span>
 
-          <!-- Classic Centered Page Number Flourish -->
-          <div class="flex items-center justify-center pt-7 pb-3">
-            <div class="mushaf-footer-ornament" aria-label="رقم الصفحة">
-              <svg width="34" height="22" viewBox="0 0 34 22" fill="none" aria-hidden="true">
-                <path d="M34 11H18C12 11 9 4 4 4C1.8 4 0.5 5.5 0.5 7.5C0.5 9.2 1.8 10.5 3.4 10.5C4.6 10.5 5.5 9.7 5.5 8.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-                <path d="M34 11H18C12 11 9 18 4 18C1.8 18 0.5 16.5 0.5 14.5C0.5 12.8 1.8 11.5 3.4 11.5C4.6 11.5 5.5 12.3 5.5 13.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-                <circle cx="14" cy="11" r="1.6" fill="currentColor"/>
-              </svg>
-              <span id="mushaf-footer-pagenum" class="mushaf-page-num-box">١</span>
-              <svg width="34" height="22" viewBox="0 0 34 22" fill="none" aria-hidden="true" style="transform: scaleX(-1);">
-                <path d="M34 11H18C12 11 9 4 4 4C1.8 4 0.5 5.5 0.5 7.5C0.5 9.2 1.8 10.5 3.4 10.5C4.6 10.5 5.5 9.7 5.5 8.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-                <path d="M34 11H18C12 11 9 18 4 18C1.8 18 0.5 16.5 0.5 14.5C0.5 12.8 1.8 11.5 3.4 11.5C4.6 11.5 5.5 12.3 5.5 13.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-                <circle cx="14" cy="11" r="1.6" fill="currentColor"/>
-              </svg>
+              <div class="mushaf-ornate-inner">
+                <div id="mushaf-margin-badges" class="mushaf-margin-badges hidden"></div>
+                <div id="mushaf-page-content" class="font-quran text-justify leading-[2.32] text-[#141414] dark:text-stone-100 select-text" style="font-size: 25px; text-align-last: center;"></div>
+              </div>
+            </div>
+
+            <!-- Centered Page Number Below Ornate Frame -->
+            <div class="flex items-center justify-center pt-3 pb-1">
+              <div class="mushaf-footer-ornament" aria-label="رقم الصفحة">
+                <svg width="32" height="20" viewBox="0 0 34 22" fill="none" aria-hidden="true">
+                  <path d="M34 11H18C12 11 9 4 4 4C1.8 4 0.5 5.5 0.5 7.5C0.5 9.2 1.8 10.5 3.4 10.5C4.6 10.5 5.5 9.7 5.5 8.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M34 11H18C12 11 9 18 4 18C1.8 18 0.5 16.5 0.5 14.5C0.5 12.8 1.8 11.5 3.4 11.5C4.6 11.5 5.5 12.3 5.5 13.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                  <circle cx="14" cy="11" r="1.6" fill="currentColor"/>
+                </svg>
+                <span id="mushaf-footer-pagenum" class="mushaf-page-num-box">١</span>
+                <svg width="32" height="20" viewBox="0 0 34 22" fill="none" aria-hidden="true" style="transform: scaleX(-1);">
+                  <path d="M34 11H18C12 11 9 4 4 4C1.8 4 0.5 5.5 0.5 7.5C0.5 9.2 1.8 10.5 3.4 10.5C4.6 10.5 5.5 9.7 5.5 8.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                  <path d="M34 11H18C12 11 9 18 4 18C1.8 18 0.5 16.5 0.5 14.5C0.5 12.8 1.8 11.5 3.4 11.5C4.6 11.5 5.5 12.3 5.5 13.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+                  <circle cx="14" cy="11" r="1.6" fill="currentColor"/>
+                </svg>
+              </div>
             </div>
           </div>
         </div>
+
       </div>
     </div>
 
@@ -1940,6 +2201,263 @@
       }
     }
 
+    // ==================== AUTOMATIC OFFLINE QURAN (IndexedDB) ====================
+    const RattilOfflineQuran = (function() {
+      const DB_NAME = 'rattil_offline_db';
+      const STORE = 'quran';
+      const KEY = 'full_uthmani_v1';
+      let memCache = null;
+      let loadPromise = null;
+      let dlPromise = null;
+
+      function setStatus(text) {
+        const el = $('offline-mushaf-status');
+        if (el) el.textContent = text;
+      }
+
+      function openDB() {
+        return new Promise((resolve, reject) => {
+          try {
+            if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+            const req = indexedDB.open(DB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(STORE)) db.createObjectStore(STORE);
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error || new Error('IDB open error'));
+          } catch (e) { reject(e); }
+        });
+      }
+
+      async function getData() {
+        if (memCache) return memCache;
+        if (loadPromise) return loadPromise;
+        loadPromise = (async () => {
+          try {
+            const db = await openDB();
+            const val = await new Promise((resolve, reject) => {
+              const tx = db.transaction(STORE, 'readonly');
+              const req = tx.objectStore(STORE).get(KEY);
+              req.onsuccess = () => resolve(req.result || null);
+              req.onerror = () => reject(req.error);
+            });
+            db.close();
+            if (val && val.pages && val.surahs) {
+              memCache = val;
+              setStatus('المصحف بدون نت: جاهز (604 صفحة) ✓');
+              return memCache;
+            }
+          } catch (e) {}
+          return null;
+        })();
+        const res = await loadPromise;
+        loadPromise = null;
+        return res;
+      }
+
+      async function saveData(payload) {
+        memCache = payload;
+        try {
+          const db = await openDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE, 'readwrite');
+            tx.objectStore(STORE).put(payload, KEY);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          db.close();
+        } catch (e) {}
+      }
+
+      async function ensureBackgroundDownload() {
+        if (dlPromise) return dlPromise;
+        const existing = await getData();
+        if (existing) {
+          setStatus('المصحف بدون نت: جاهز (604 صفحة) ✓');
+          return existing;
+        }
+        if (navigator.onLine === false) {
+          setStatus('المصحف بدون نت: يتوفر عند الاتصال بالإنترنت');
+          return null;
+        }
+        dlPromise = (async () => {
+          try {
+            setStatus('المصحف بدون نت: جاري التحميل تلقائياً...');
+            const json = await fetchJsonWithTimeout('https://api.alquran.cloud/v1/quran/quran-uthmani', 25000);
+            if (!json || !json.data || !Array.isArray(json.data.surahs) || json.data.surahs.length < 114) {
+              throw new Error('Incomplete Quran response');
+            }
+            const pages = {};
+            const surahs = {};
+            const surahStartPage = {};
+            json.data.surahs.forEach(s => {
+              const sMeta = {
+                number: s.number,
+                name: s.name,
+                englishName: s.englishName,
+                numberOfAyahs: (s.ayahs && s.ayahs.length) || 0,
+                revelationType: s.revelationType,
+              };
+              surahs[s.number] = {
+                name: s.name,
+                numberOfAyahs: sMeta.numberOfAyahs,
+                ayahs: (s.ayahs || []).map(a => ({
+                  number: a.number,
+                  numberInSurah: a.numberInSurah,
+                  text: a.text,
+                  juz: a.juz,
+                  page: a.page,
+                  hizbQuarter: a.hizbQuarter,
+                  sajda: a.sajda,
+                })),
+              };
+              (s.ayahs || []).forEach(a => {
+                const p = Number(a.page) || 1;
+                if (!surahStartPage[s.number]) surahStartPage[s.number] = p;
+                if (!pages[p]) pages[p] = [];
+                pages[p].push({
+                  number: a.number,
+                  numberInSurah: a.numberInSurah,
+                  text: a.text,
+                  juz: a.juz,
+                  page: p,
+                  hizbQuarter: a.hizbQuarter,
+                  sajda: a.sajda,
+                  surah: sMeta,
+                });
+              });
+            });
+            const payload = { version: 1, savedAt: Date.now(), pages, surahs, surahStartPage };
+            await saveData(payload);
+            setStatus('المصحف بدون نت: جاهز (604 صفحة) ✓');
+            if (typeof showToast === 'function') {
+              showToast('تم حفظ المصحف كاملاً للقراءة بدون نت ✓');
+            }
+            return payload;
+          } catch (e) {
+            setStatus('المصحف بدون نت: سيعاد التحميل عند توفر اتصال مستقر');
+            return null;
+          } finally {
+            dlPromise = null;
+          }
+        })();
+        return dlPromise;
+      }
+
+      async function getPage(p) {
+        const d = await getData();
+        return (d && d.pages && d.pages[p]) ? d.pages[p] : null;
+      }
+
+      async function getSurah(n) {
+        const d = await getData();
+        return (d && d.surahs && d.surahs[n]) ? d.surahs[n] : null;
+      }
+
+      const TAFSIR_EDITIONS = ['ar.muyassar', 'ar.waseet', 'ar.baghawi'];
+      const tafsirMem = {};
+      let tafsirDlRunning = false;
+
+      async function getKey(key) {
+        try {
+          const db = await openDB();
+          const val = await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE, 'readonly');
+            const req = tx.objectStore(STORE).get(key);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+          db.close();
+          return val;
+        } catch (e) { return null; }
+      }
+
+      async function putKey(key, val) {
+        try {
+          const db = await openDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE, 'readwrite');
+            tx.objectStore(STORE).put(val, key);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+          db.close();
+        } catch (e) {}
+      }
+
+      async function ensureTafsirsBackground() {
+        if (tafsirDlRunning || navigator.onLine === false) return;
+        tafsirDlRunning = true;
+        try {
+          let doneCount = 0;
+          let newlyDownloaded = 0;
+          for (let i = 0; i < TAFSIR_EDITIONS.length; i++) {
+            const ed = TAFSIR_EDITIONS[i];
+            const k = `tafsir_${ed}_v1`;
+            if (tafsirMem[ed]) { doneCount++; continue; }
+            const cached = await getKey(k);
+            if (cached && cached.map) {
+              tafsirMem[ed] = cached.map;
+              doneCount++;
+              continue;
+            }
+            if (navigator.onLine === false) break;
+            setStatus(`بدون نت: المصحف ✓ • جاري حفظ التفاسير (${doneCount}/${TAFSIR_EDITIONS.length})...`);
+            try {
+              const json = await fetchJsonWithTimeout(`https://api.alquran.cloud/v1/quran/${ed}`, 40000);
+              if (json && json.data && Array.isArray(json.data.surahs) && json.data.surahs.length >= 114) {
+                const map = {};
+                json.data.surahs.forEach(s => {
+                  (s.ayahs || []).forEach(a => {
+                    if (a.text) map[`${s.number}:${a.numberInSurah}`] = String(a.text).trim();
+                  });
+                });
+                tafsirMem[ed] = map;
+                await putKey(k, { version: 1, savedAt: Date.now(), map });
+                doneCount++;
+                newlyDownloaded++;
+              }
+            } catch (e) {}
+          }
+          if (doneCount === TAFSIR_EDITIONS.length) {
+            setStatus('بدون نت: المصحف + التفاسير (3/3) جاهز ✓');
+            if (newlyDownloaded > 0 && typeof showToast === 'function') {
+              showToast('تم حفظ المصحف والتفاسير كاملة بدون نت ✓');
+            }
+          } else {
+            setStatus(`بدون نت: المصحف ✓ • التفاسير (${doneCount}/${TAFSIR_EDITIONS.length})`);
+          }
+        } finally {
+          tafsirDlRunning = false;
+        }
+      }
+
+      async function getTafsir(edition, surahNum, ayahNum) {
+        if (!tafsirMem[edition]) {
+          const cached = await getKey(`tafsir_${edition}_v1`);
+          if (cached && cached.map) tafsirMem[edition] = cached.map;
+        }
+        return (tafsirMem[edition] && tafsirMem[edition][`${surahNum}:${ayahNum}`]) || null;
+      }
+
+      async function getSurahStartPage(n) {
+        const d = await getData();
+        return (d && d.surahStartPage && d.surahStartPage[n]) ? d.surahStartPage[n] : null;
+      }
+
+      async function runAllOfflineSync() {
+        const q = await ensureBackgroundDownload();
+        if (q) await ensureTafsirsBackground();
+      }
+
+      // Kick off silently after initial UI settles
+      setTimeout(() => { runAllOfflineSync(); }, 1800);
+      window.addEventListener('online', () => { runAllOfflineSync(); });
+
+      return { getData, getPage, getSurah, getSurahStartPage, getTafsir, ensureBackgroundDownload, ensureTafsirsBackground };
+    })();
+
     const FALLBACK_FATIHA = [
       { number: 1, numberInSurah: 1, text: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ' },
       { number: 2, numberInSurah: 2, text: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ' },
@@ -1968,7 +2486,20 @@
       try {
         let loaded = false;
 
+        // 0) Instant Offline IndexedDB (works 100% offline once downloaded)
+        try {
+          const offlineSu = await RattilOfflineQuran.getSurah(state.currentSurah);
+          if (offlineSu && Array.isArray(offlineSu.ayahs) && offlineSu.ayahs.length) {
+            state.currentSurahName = offlineSu.name;
+            state.currentSurahAyahCount = offlineSu.numberOfAyahs;
+            state.ayahs = offlineSu.ayahs;
+            state.ayahsAudio = [];
+            loaded = true;
+          }
+        } catch (e0) {}
+
         // 1) Primary: AlQuran Cloud API (fast 6.5s timeout)
+        if (!loaded)
         try {
           const textJson = await fetchJsonWithTimeout(`https://api.alquran.cloud/v1/surah/${state.currentSurah}/quran-uthmani`, 6500);
           if (textJson && textJson.data && Array.isArray(textJson.data.ayahs) && textJson.data.ayahs.length) {
@@ -4343,20 +4874,13 @@
       return `ثلاثة أرباع الحزب ${hAr}`;
     }
 
-    function createSurahCartouche(surahName) {
+    function createSurahCartouche(surahName, surahNumber, ayahCount) {
       const wrap = document.createElement('div');
       wrap.className = 'mushaf-surah-cartouche';
 
-      const flourishLeft = `<svg width="36" height="24" viewBox="0 0 34 22" fill="none" aria-hidden="true" class="shrink-0">
-        <path d="M34 11H18C12 11 9 4 4 4C1.8 4 0.5 5.5 0.5 7.5C0.5 9.2 1.8 10.5 3.4 10.5C4.6 10.5 5.5 9.7 5.5 8.7" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
-        <path d="M34 11H18C12 11 9 18 4 18C1.8 18 0.5 16.5 0.5 14.5C0.5 12.8 1.8 11.5 3.4 11.5C4.6 11.5 5.5 12.3 5.5 13.3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
-        <circle cx="14" cy="11" r="1.5" fill="currentColor"/>
-      </svg>`;
-      const flourishRight = `<svg width="36" height="24" viewBox="0 0 34 22" fill="none" aria-hidden="true" class="shrink-0" style="transform: scaleX(-1);">
-        <path d="M34 11H18C12 11 9 4 4 4C1.8 4 0.5 5.5 0.5 7.5C0.5 9.2 1.8 10.5 3.4 10.5C4.6 10.5 5.5 9.7 5.5 8.7" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
-        <path d="M34 11H18C12 11 9 18 4 18C1.8 18 0.5 16.5 0.5 14.5C0.5 12.8 1.8 11.5 3.4 11.5C4.6 11.5 5.5 12.3 5.5 13.3" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
-        <circle cx="14" cy="11" r="1.5" fill="currentColor"/>
-      </svg>`;
+      const rightCircle = document.createElement('div');
+      rightCircle.className = 'mushaf-surah-meta-circle';
+      rightCircle.innerHTML = `<span class="mc-lbl">ترتيبها</span><span class="mc-val">${toArabicDigits(surahNumber || 1)}</span>`;
 
       const box = document.createElement('div');
       box.className = 'mushaf-surah-cartouche-box';
@@ -4365,9 +4889,13 @@
       title.textContent = surahName;
       box.appendChild(title);
 
-      wrap.innerHTML = flourishLeft;
+      const leftCircle = document.createElement('div');
+      leftCircle.className = 'mushaf-surah-meta-circle';
+      leftCircle.innerHTML = `<span class="mc-lbl">آياتها</span><span class="mc-val">${toArabicDigits(ayahCount || 0)}</span>`;
+
+      wrap.appendChild(rightCircle);
       wrap.appendChild(box);
-      wrap.insertAdjacentHTML('beforeend', flourishRight);
+      wrap.appendChild(leftCircle);
       return wrap;
     }
 
@@ -4379,12 +4907,18 @@
       $('mushaf-tafsir-drawer').classList.add('hidden');
       $('mushaf-loading').classList.remove('hidden');
       $('mushaf-error').classList.add('hidden');
+      $('mushaf-page-frame').classList.toggle('mushaf-opening-page', p === 1 || p === 2);
       $('mushaf-page-frame').classList.add('opacity-40');
       updateMushafBookmarkIcon();
 
       try {
         let ayahs = null;
         try {
+          const offlinePg = await RattilOfflineQuran.getPage(p);
+          if (offlinePg && offlinePg.length) ayahs = offlinePg;
+        } catch (mpErr0) {}
+
+        if (!ayahs) try {
           const json = await fetchJsonWithTimeout(`https://api.alquran.cloud/v1/page/${p}/quran-uthmani`, 6500);
           if (json && json.data && Array.isArray(json.data.ayahs) && json.data.ayahs.length) {
             ayahs = json.data.ayahs;
@@ -4430,7 +4964,25 @@
           if (sn && !pageSurahs.includes(sn)) pageSurahs.push(sn);
         });
         $('mushaf-running-juz').textContent = `الجزء ${toArabicDigits(juz)}`;
-        $('mushaf-running-surah').textContent = pageSurahs.slice(0, 2).join(' • ');
+        const firstSurahLabel = (firstAyah.surah && firstAyah.surah.name)
+          ? firstAyah.surah.name
+          : (pageSurahs[0] ? `سورة ${pageSurahs[0]}` : '');
+        $('mushaf-running-surah').textContent = firstSurahLabel;
+
+        // Margin badges (Hizb / Quarter & Sajdah indicator)
+        const badgesEl = $('mushaf-margin-badges');
+        if (badgesEl) {
+          const tags = [];
+          const hqFirst = firstAyah.hizbQuarter || 0;
+          if (hqFirst) tags.push(formatHizbQuarterLabel(hqFirst));
+          if (ayahs.some(a => Boolean(a.sajda))) tags.push('۩ موضع سجدة');
+          if (tags.length) {
+            badgesEl.innerHTML = tags.map(t => `<span class="mushaf-margin-tag">${t}</span>`).join('');
+            badgesEl.classList.remove('hidden');
+          } else {
+            badgesEl.classList.add('hidden');
+          }
+        }
 
         // Footer page medallion (٧٣)
         $('mushaf-footer-pagenum').textContent = toArabicDigits(p);
@@ -4449,7 +5001,9 @@
           const ayahCount = a.surah ? a.surah.numberOfAyahs : '';
 
           if (a.numberInSurah === 1 && sNum !== lastSurahRendered) {
-            content.appendChild(createSurahCartouche(sName, revType, ayahCount));
+            const sMetaFull = (state.surahs || []).find(su => Number(su.number) === Number(sNum));
+            const totalAyahs = ayahCount || (sMetaFull ? sMetaFull.numberOfAyahs : '');
+            content.appendChild(createSurahCartouche(sName, sNum, totalAyahs));
             if (sNum !== 1 && sNum !== 9) {
               const bism = document.createElement('div');
               bism.className = 'text-center font-quran text-xl sm:text-2xl text-[#141414] dark:text-goldMuted mb-2 mt-1';
@@ -4541,12 +5095,22 @@
       const cacheKey = `${edition}:${target.surahNum}:${target.ayahNum}`;
       const bodyEl = $('tafsir-body');
 
-      // Serve immediately from cache if already loaded
+      // Serve immediately from memory cache if already loaded
       if (mushafState.tafsirCache[cacheKey]) {
         bodyEl.textContent = mushafState.tafsirCache[cacheKey];
         prefetchSurahTafsir(target.surahNum, edition);
         return;
       }
+
+      // Serve immediately from offline IndexedDB (works 100% offline!)
+      try {
+        const offlineTf = await RattilOfflineQuran.getTafsir(edition, target.surahNum, target.ayahNum);
+        if (offlineTf) {
+          mushafState.tafsirCache[cacheKey] = offlineTf;
+          bodyEl.textContent = offlineTf;
+          return;
+        }
+      } catch (eTf0) {}
 
       const seq = ++mushafState.tafsirReqSeq;
       bodyEl.textContent = 'جاري تحميل التفسير...';
@@ -4640,6 +5204,13 @@
       if (mushafState.surahStartPageCache[num]) {
         setMushafChromeVisible(false);
         loadMushafPage(mushafState.surahStartPageCache[num]);
+        return;
+      }
+      const offlineStart = await RattilOfflineQuran.getSurahStartPage(num);
+      if (offlineStart) {
+        mushafState.surahStartPageCache[num] = offlineStart;
+        setMushafChromeVisible(false);
+        loadMushafPage(offlineStart);
         return;
       }
       $('mushaf-loading').classList.remove('hidden');
@@ -4800,6 +5371,8 @@
       const accBtn = $('menu-account-btn');
       const subBtn = $('palette-submenu-btn');
       const subMenu = $('palette-submenu');
+      const aboutBtn = $('about-submenu-btn');
+      const aboutMenu = $('about-submenu');
       const curDots = $('palette-current-dots');
       if (!menuBtn || !panel) return;
 
@@ -4841,13 +5414,25 @@
       menuBtn.addEventListener('click', e => {
         e.stopPropagation();
         const isNowHidden = panel.classList.toggle('hidden');
-        if (isNowHidden && subMenu) subMenu.classList.add('hidden');
+        if (isNowHidden) {
+          if (subMenu) subMenu.classList.add('hidden');
+          if (aboutMenu) aboutMenu.classList.add('hidden');
+        }
       });
 
       if (subBtn && subMenu) {
         subBtn.addEventListener('click', e => {
           e.stopPropagation();
+          if (aboutMenu) aboutMenu.classList.add('hidden');
           subMenu.classList.toggle('hidden');
+        });
+      }
+
+      if (aboutBtn && aboutMenu) {
+        aboutBtn.addEventListener('click', e => {
+          e.stopPropagation();
+          if (subMenu) subMenu.classList.add('hidden');
+          aboutMenu.classList.toggle('hidden');
         });
       }
 
@@ -4869,6 +5454,7 @@
         if (!panel.classList.contains('hidden') && !panel.contains(e.target) && !menuBtn.contains(e.target)) {
           panel.classList.add('hidden');
           if (subMenu) subMenu.classList.add('hidden');
+          if (aboutMenu) aboutMenu.classList.add('hidden');
         }
       });
     })();
@@ -4927,7 +5513,7 @@
       }
     })();
 
-    // Register PWA Service Worker for installability & fast shell caching
+    // Register PWA Service Worker for full offline shell caching
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
