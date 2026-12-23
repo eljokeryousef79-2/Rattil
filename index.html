@@ -642,29 +642,53 @@
         font-size: 0.8rem !important;
       }
 
-      /* Memorize controls card: keep display mode buttons on 1 neat row & stop T+ from orphaning */
+      /* Memorize controls card: clean 2-row full-width layout with zero wasted white space */
       .display-mode-row {
-        display: flex !important;
-        flex-wrap: nowrap !important;
+        display: grid !important;
+        grid-template-columns: 1fr auto !important;
         align-items: center !important;
-        justify-content: space-between !important;
-        gap: 6px !important;
+        gap: 8px !important;
       }
       .display-mode-group {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        align-items: center !important;
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        grid-column: 1 / -1 !important;
         gap: 6px !important;
-        flex: 1 1 auto !important;
+        width: 100% !important;
+      }
+      .display-mode-label {
+        grid-column: 1 / -1 !important;
+        margin-left: 0 !important;
+        margin-bottom: 2px !important;
+        font-size: 12px !important;
       }
       .display-mode-btn {
-        padding: 6px 10px !important;
+        width: 100% !important;
+        justify-content: center !important;
+        text-align: center !important;
+        padding: 8px 6px !important;
         font-size: 11.5px !important;
         white-space: nowrap !important;
       }
+      .display-mode-row > div:last-child {
+        grid-column: 1 / -1 !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-end !important;
+        width: 100% !important;
+      }
 
-      /* Recitation (التلاوة) card: crisp header & centered mobile play controls */
+      /* Recitation (التلاوة) card: pin status pill to FAR LEFT with clean spacing above controls */
+      .audio-head-row {
+        display: flex !important;
+        flex-wrap: wrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+        padding-bottom: 4px !important;
+      }
       #audio-status-pill {
+        margin-right: auto !important;
         padding: 4px 10px !important;
         font-size: 11.5px !important;
         white-space: nowrap !important;
@@ -722,7 +746,7 @@
         </div>
         <div class="leading-tight">
           <div id="brand-wordmark" class="text-lg font-extrabold text-emeraldDeep dark:text-stone-100 tracking-tight">رَتِّلْ</div>
-          <div class="text-[11px] text-stone-500 dark:text-stone-400 hidden sm:block">رفيقك مع القرآن</div>
+          <div class="text-[10.5px] sm:text-[11px] text-stone-500 dark:text-stone-400 whitespace-nowrap leading-tight">رفيقك مع القرآن</div>
         </div>
       </div>
 
@@ -754,7 +778,7 @@
             <rect x="21.25" y="25.75" width="12" height="12" stroke-width="3"/>
             <rect x="21.25" y="25.75" width="12" height="12" transform="rotate(45 27.25 31.75)" stroke-width="3"/>
           </svg>
-          <span class="hidden sm:inline">المصحف</span>
+          <span class="inline whitespace-nowrap">المصحف</span>
         </button>
 
         <!-- Unified 3-Line Menu (Account, Dark Mode & Theme Palettes) -->
@@ -888,9 +912,9 @@
         </div>
 
         <!-- Row 2: Blur / Reveal Modes & Font Size -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-stone-100 dark:border-nightBorder/60">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-xs font-semibold text-stone-500 dark:text-stone-400 ml-1">وضع التسميع:</span>
+        <div class="display-mode-row flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-stone-100 dark:border-nightBorder/60">
+          <div class="display-mode-group flex items-center gap-1.5 flex-wrap">
+            <span class="display-mode-label text-xs font-semibold text-stone-500 dark:text-stone-400 ml-1">وضع التسميع:</span>
             <button data-mode="full" class="display-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-emeraldDeep text-white">عرض كامل</button>
             <button data-mode="hidden" class="display-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-stone-100 dark:bg-nightBg text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-nightBorder">إخفاء للتسميع</button>
             <button data-mode="voice" class="display-mode-btn px-3 py-1.5 rounded-lg text-xs font-bold transition bg-stone-100 dark:bg-nightBg text-stone-600 dark:text-stone-300 border border-stone-200 dark:border-nightBorder flex items-center gap-1.5">
@@ -925,7 +949,7 @@
       <!-- Dual Audio Player Card -->
       <div class="bg-emeraldDeep dark:bg-nightCard text-white border border-emeraldDeep/20 dark:border-goldMuted/30 rounded-2xl p-4 shadow-md space-y-3">
         <!-- Audio Mode Switcher -->
-        <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="audio-head-row flex flex-wrap items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap">
             <div class="inline-flex items-center gap-1.5 pl-1">
               <svg class="w-4 h-4 text-goldMuted" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true">
