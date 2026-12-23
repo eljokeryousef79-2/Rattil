@@ -1774,6 +1774,28 @@
       syncQuizSurahSelect();
     }
 
+    async function fetchJsonWithTimeout(url, timeoutMs = 6500) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const res = await fetch(url, { signal: ctrl.signal });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    const FALLBACK_FATIHA = [
+      { number: 1, numberInSurah: 1, text: 'بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ' },
+      { number: 2, numberInSurah: 2, text: 'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ' },
+      { number: 3, numberInSurah: 3, text: 'الرَّحْمَنِ الرَّحِيمِ' },
+      { number: 4, numberInSurah: 4, text: 'مَالِكِ يَوْمِ الدِّينِ' },
+      { number: 5, numberInSurah: 5, text: 'إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ' },
+      { number: 6, numberInSurah: 6, text: 'اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ' },
+      { number: 7, numberInSurah: 7, text: 'صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ' },
+    ];
+
     async function loadSurah(num, fromOverride = null, toOverride = null) {
       stopAllAudio();
       state.currentSurah = Number(num);
@@ -1788,36 +1810,92 @@
       // Bismillah hidden for At-Tawbah (9) and Al-Fatiha (1) already includes it
       $('bismillah-banner').classList.toggle('hidden', state.currentSurah === 9 || state.currentSurah === 1);
 
+      const surahCacheKey = `rattil_surah_cache_${state.currentSurah}`;
       try {
-        // Fetch Quran text independently so audio availability never blocks reading/memorizing any surah
-        const textRes = await fetch(`https://api.alquran.cloud/v1/surah/${state.currentSurah}/quran-uthmani`);
-        const textJson = await textRes.json();
-        if (!textJson || !textJson.data || !Array.isArray(textJson.data.ayahs)) {
-          throw new Error('تعذر جلب نص السورة');
-        }
-        const textEdition = textJson.data;
-        state.currentSurahName = textEdition.name;
-        state.currentSurahAyahCount = textEdition.numberOfAyahs;
-        state.ayahs = textEdition.ayahs || [];
-        state.ayahsAudio = [];
+        let loaded = false;
 
-        // Strip leading Bismillah robustly (handles any Unicode/BOM/diacritic variation) for surahs != 1 and != 9
+        // 1) Primary: AlQuran Cloud API (fast 6.5s timeout)
+        try {
+          const textJson = await fetchJsonWithTimeout(`https://api.alquran.cloud/v1/surah/${state.currentSurah}/quran-uthmani`, 6500);
+          if (textJson && textJson.data && Array.isArray(textJson.data.ayahs) && textJson.data.ayahs.length) {
+            const textEdition = textJson.data;
+            state.currentSurahName = textEdition.name;
+            state.currentSurahAyahCount = textEdition.numberOfAyahs;
+            state.ayahs = textEdition.ayahs;
+            state.ayahsAudio = [];
+            loaded = true;
+          }
+        } catch (e1) {
+          // Will fall back to Quran.com API v4 below
+        }
+
+        // 2) Fallback: Quran.com API v4 (global CDN, super reliable)
+        if (!loaded) {
+          try {
+            const qcJson = await fetchJsonWithTimeout(`https://api.quran.com/api/v4/quran/verses/uthmani?chapter_number=${state.currentSurah}`, 7500);
+            if (qcJson && Array.isArray(qcJson.verses) && qcJson.verses.length) {
+              const sMeta = (state.surahs || []).find(s => Number(s.number) === Number(state.currentSurah));
+              state.currentSurahName = sMeta ? sMeta.name : (state.currentSurah === 1 ? 'سورة الفاتحة' : `سورة ${state.currentSurah}`);
+              state.currentSurahAyahCount = qcJson.verses.length;
+              state.ayahs = qcJson.verses.map((v, idx) => ({
+                number: idx + 1,
+                numberInSurah: idx + 1,
+                text: v.text_uthmani || '',
+              }));
+              state.ayahsAudio = [];
+              loaded = true;
+            }
+          } catch (e2) {
+            // Will check local cache / built-in fallback below
+          }
+        }
+
+        // 3) Cache fallback if user previously opened this surah
+        if (!loaded) {
+          const cached = loadJSON(surahCacheKey, null);
+          if (cached && Array.isArray(cached.ayahs) && cached.ayahs.length) {
+            state.currentSurahName = cached.name || state.currentSurahName;
+            state.currentSurahAyahCount = cached.count || cached.ayahs.length;
+            state.ayahs = cached.ayahs;
+            state.ayahsAudio = [];
+            loaded = true;
+          }
+        }
+
+        if (!loaded) throw new Error('All Quran text sources failed');
+
+        // Strip leading Bismillah robustly for surahs != 1 and != 9
         if (state.currentSurah !== 1 && state.currentSurah !== 9 && state.ayahs.length > 0) {
           state.ayahs[0].text = stripLeadingBismillah(state.ayahs[0].text);
         }
 
-        // Load per-ayah audio list softly in background (EveryAyah fallback always works anyway)
+        // Save lightweight copy for instant offline/slow-network loading next time
+        try {
+          saveJSON(surahCacheKey, {
+            name: state.currentSurahName,
+            count: state.currentSurahAyahCount,
+            ayahs: state.ayahs.map(a => ({ number: a.number, numberInSurah: a.numberInSurah, text: a.text })),
+          });
+        } catch (ce) {}
+
+        // Load per-ayah audio list softly in background
         const targetSurah = state.currentSurah;
-        if (state.reciter !== 'ar.dussary') fetch(`https://api.alquran.cloud/v1/surah/${targetSurah}/${state.reciter}`)
-          .then(r => r.json())
-          .then(aj => {
-            if (state.currentSurah === targetSurah && aj && aj.data && Array.isArray(aj.data.ayahs)) {
-              state.ayahsAudio = aj.data.ayahs;
-            }
-          })
-          .catch(() => {});
+        if (state.reciter !== 'ar.dussary') {
+          fetchJsonWithTimeout(`https://api.alquran.cloud/v1/surah/${targetSurah}/${state.reciter}`, 6500)
+            .then(aj => {
+              if (state.currentSurah === targetSurah && aj && aj.data && Array.isArray(aj.data.ayahs)) {
+                state.ayahsAudio = aj.data.ayahs;
+              }
+            })
+            .catch(() => {});
+        }
       } catch (err) {
-        if (state.currentSurah === 67) {
+        if (state.currentSurah === 1) {
+          state.currentSurahName = 'سورة الفاتحة';
+          state.currentSurahAyahCount = 7;
+          state.ayahs = FALLBACK_FATIHA;
+          state.ayahsAudio = [];
+        } else if (state.currentSurah === 67) {
           state.currentSurahName = 'سورة الملك';
           state.currentSurahAyahCount = 30;
           state.ayahs = FALLBACK_MULK;
@@ -4151,10 +4229,33 @@
       updateMushafBookmarkIcon();
 
       try {
-        const res = await fetch(`https://api.alquran.cloud/v1/page/${p}/quran-uthmani`);
-        const json = await res.json();
-        if (!json || !json.data || !Array.isArray(json.data.ayahs)) throw new Error('Invalid response');
-        const ayahs = json.data.ayahs;
+        let ayahs = null;
+        try {
+          const json = await fetchJsonWithTimeout(`https://api.alquran.cloud/v1/page/${p}/quran-uthmani`, 6500);
+          if (json && json.data && Array.isArray(json.data.ayahs) && json.data.ayahs.length) {
+            ayahs = json.data.ayahs;
+          }
+        } catch (mpErr1) {}
+
+        if (!ayahs) {
+          const qc = await fetchJsonWithTimeout(`https://api.quran.com/api/v4/verses/by_page/${p}?fields=text_uthmani,chapter_id,juz_number,rub_el_hizb_number`, 7500);
+          if (qc && Array.isArray(qc.verses) && qc.verses.length) {
+            ayahs = qc.verses.map(v => {
+              const sNum = Number(v.chapter_id || String(v.verse_key || '1:1').split(':')[0]);
+              const aNum = Number(String(v.verse_key || '1:1').split(':')[1] || 1);
+              const sMeta = (state.surahs || []).find(s => Number(s.number) === sNum);
+              return {
+                text: v.text_uthmani || '',
+                numberInSurah: aNum,
+                juz: v.juz_number || 1,
+                hizbQuarter: v.rub_el_hizb_number || 1,
+                sajda: false,
+                surah: { number: sNum, name: sMeta ? sMeta.name : `سورة ${sNum}` },
+              };
+            });
+          }
+        }
+        if (!ayahs || !ayahs.length) throw new Error('Invalid response');
         if (!ayahs.length) throw new Error('Empty page');
 
         const firstAyah = ayahs[0];
