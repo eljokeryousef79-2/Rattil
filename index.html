@@ -617,24 +617,52 @@
       }
 
       /* Mushaf page typography: clean edge-to-edge warm paper matching reference phone screenshot */
+      /* Full-screen balanced phone Mushaf matching reference screenshot: header top, footer bottom, generous line height */
+      .mushaf-indexed-shell {
+        min-height: 100% !important;
+        justify-content: flex-start !important;
+      }
+      .mushaf-indexed-shell:has(.mushaf-opening-page) {
+        justify-content: center !important;
+      }
+      .mushaf-indexed-shell > div {
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+      }
+      .mushaf-indexed-shell:has(.mushaf-opening-page) > div {
+        flex: 0 0 auto !important;
+      }
       .mushaf-clean-page {
-        padding: 12px 12px 14px !important;
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        min-height: calc(100vh - 10px) !important;
+        padding: 14px 12px 16px !important;
         border-radius: 0 !important;
         border: none !important;
         box-shadow: none !important;
       }
+      .mushaf-clean-page.mushaf-opening-page {
+        flex: 0 0 auto !important;
+        min-height: auto !important;
+        justify-content: center !important;
+        gap: 14px !important;
+      }
       #mushaf-page-content {
-        font-size: clamp(16.5px, 4.4vw, 18.5px) !important;
-        line-height: 2.08 !important;
+        font-size: clamp(17.5px, 4.7vw, 19.5px) !important;
+        line-height: 2.42 !important;
         text-align: justify !important;
         text-align-last: center !important;
-        word-spacing: -0.04em;
+        word-spacing: -0.02em;
+        margin: auto 0 !important;
       }
       .mushaf-ayah-rosette {
-        width: 1.18em !important;
-        height: 1.18em !important;
-        margin: 0 0.08em !important;
-        vertical-align: -0.22em !important;
+        width: 1.24em !important;
+        height: 1.24em !important;
+        margin: 0 0.1em !important;
+        vertical-align: -0.24em !important;
       }
       .mushaf-surah-cartouche {
         margin: 10px auto 6px !important;
