@@ -1,0 +1,11 @@
+{
+  "name": "رَتِّلْ — رفيقك مع القرآن",
+  "short_name": "رَتِّلْ",
+  "description": "رفيقك الشخصي لحفظ القرآن الكريم ومراجعته وتفسيره",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#FBF9F4",
+  "theme_color": "#1B4332"
+}
