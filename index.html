@@ -616,13 +616,19 @@
         height: 34px !important;
       }
 
-      /* Mushaf page typography: fit far more words per line like a real printed phone Mushaf */
+      /* Mushaf page typography: clean edge-to-edge warm paper matching reference phone screenshot */
       .mushaf-clean-page {
-        padding: 12px 10px 18px !important;
+        padding: 16px 14px 20px !important;
+        border-radius: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
       }
       #mushaf-page-content {
-        font-size: 19.5px !important;
-        line-height: 2.12 !important;
+        font-size: 20.5px !important;
+        line-height: 2.26 !important;
+        text-align: justify !important;
+        text-align-last: center !important;
+        word-spacing: -0.02em;
       }
       .mushaf-surah-cartouche {
         margin: 10px auto 6px !important;
@@ -724,21 +730,21 @@
       justify-content: center;
       gap: 0;
       width: 100%;
-      max-width: 740px;
+      max-width: 660px;
       min-height: 100%;
       margin: 0 auto;
     }
+    .mushaf-clean-page {
+      padding: 24px 32px 26px;
+    }
     .mushaf-opening-page {
-      max-width: 580px !important;
+      max-width: 540px !important;
       margin-left: auto !important;
       margin-right: auto !important;
     }
-    .mushaf-opening-page .mushaf-ornate-inner {
-      padding: 24px 28px 28px;
-    }
     .mushaf-opening-page #mushaf-page-content {
       font-size: 27px !important;
-      line-height: 2.38 !important;
+      line-height: 2.45 !important;
     }
 
     /* Ornate patterned frame around the Quran page */
@@ -943,7 +949,6 @@
       #bottom-save-bar {
         bottom: calc(68px + env(safe-area-inset-bottom, 0px)) !important;
       }
-      /* Ensure Mushaf running header & footer stay crisp & non-wrapping on narrow phones */
       .mushaf-clean-header-text {
         font-size: 0.78rem !important;
         white-space: nowrap !important;
@@ -1766,36 +1771,25 @@
       </div>
     </div>
 
-    <!-- Scrollable Swipeable Mushaf Page Body (Indexed Ornate Style) -->
-    <div id="mushaf-scroll-area" class="flex-1 overflow-y-auto overflow-x-hidden px-1.5 sm:px-5 py-2 sm:py-4 cursor-grab active:cursor-grabbing">
+    <!-- Scrollable Swipeable Mushaf Page Body (Clean Serene Phone-First Style) -->
+    <div id="mushaf-scroll-area" class="flex-1 overflow-y-auto overflow-x-hidden px-0 sm:px-5 py-0 sm:py-4 cursor-grab active:cursor-grabbing">
       <div class="mushaf-indexed-shell">
-        <!-- Main Framed Mushaf Page -->
+        <!-- Main Clean Mushaf Page -->
         <div class="w-full min-w-0 flex flex-col">
           <div id="mushaf-loading" class="hidden text-center py-16 text-sm text-stone-500 dark:text-stone-400">جاري فتح الصفحة...</div>
           <div id="mushaf-error" class="hidden text-center py-10 bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 rounded-2xl p-4 text-sm text-amber-800 dark:text-amber-200"></div>
 
-          <div id="mushaf-page-frame" class="mushaf-clean-page w-full transition-all duration-200 will-change-transform !px-1 sm:!px-3">
-            <!-- Top Running Header Above Ornate Frame: Right = الجزء، Left = اسم السورة -->
-            <div class="flex items-center justify-between gap-4 pb-2 px-1">
+          <div id="mushaf-page-frame" class="mushaf-clean-page w-full transition-all duration-200 will-change-transform">
+            <!-- Top Running Header: Right = الجزء، Left = اسم السورة -->
+            <div class="flex items-center justify-between gap-4 pb-3">
               <span id="mushaf-running-juz" class="mushaf-clean-header-text">الجزء ١</span>
               <span id="mushaf-running-surah" class="mushaf-clean-header-text">سُورَةُ ٱلْفَاتِحَةِ</span>
             </div>
 
-            <!-- Ornate Patterned Double Frame -->
-            <div class="mushaf-ornate-outer">
-              <span class="mushaf-orn-corner mushaf-orn-tr" aria-hidden="true"></span>
-              <span class="mushaf-orn-corner mushaf-orn-tl" aria-hidden="true"></span>
-              <span class="mushaf-orn-corner mushaf-orn-br" aria-hidden="true"></span>
-              <span class="mushaf-orn-corner mushaf-orn-bl" aria-hidden="true"></span>
+            <div id="mushaf-page-content" class="font-quran text-justify text-[#141414] dark:text-stone-100 select-text" style="font-size: 25px; line-height: 2.35; text-align-last: center;"></div>
 
-              <div class="mushaf-ornate-inner">
-                <div id="mushaf-margin-badges" class="mushaf-margin-badges hidden"></div>
-                <div id="mushaf-page-content" class="font-quran text-justify leading-[2.32] text-[#141414] dark:text-stone-100 select-text" style="font-size: 25px; text-align-last: center;"></div>
-              </div>
-            </div>
-
-            <!-- Centered Page Number Below Ornate Frame -->
-            <div class="flex items-center justify-center pt-3 pb-1">
+            <!-- Centered Page Number Medallion -->
+            <div class="flex items-center justify-center pt-5 pb-2">
               <div class="mushaf-footer-ornament" aria-label="رقم الصفحة">
                 <svg width="32" height="20" viewBox="0 0 34 22" fill="none" aria-hidden="true">
                   <path d="M34 11H18C12 11 9 4 4 4C1.8 4 0.5 5.5 0.5 7.5C0.5 9.2 1.8 10.5 3.4 10.5C4.6 10.5 5.5 9.7 5.5 8.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
@@ -4969,20 +4963,7 @@
           : (pageSurahs[0] ? `سورة ${pageSurahs[0]}` : '');
         $('mushaf-running-surah').textContent = firstSurahLabel;
 
-        // Margin badges (Hizb / Quarter & Sajdah indicator)
-        const badgesEl = $('mushaf-margin-badges');
-        if (badgesEl) {
-          const tags = [];
-          const hqFirst = firstAyah.hizbQuarter || 0;
-          if (hqFirst) tags.push(formatHizbQuarterLabel(hqFirst));
-          if (ayahs.some(a => Boolean(a.sajda))) tags.push('۩ موضع سجدة');
-          if (tags.length) {
-            badgesEl.innerHTML = tags.map(t => `<span class="mushaf-margin-tag">${t}</span>`).join('');
-            badgesEl.classList.remove('hidden');
-          } else {
-            badgesEl.classList.add('hidden');
-          }
-        }
+        // Margin hizb/quarter pill intentionally removed for clean phone reading flow
 
         // Footer page medallion (٧٣)
         $('mushaf-footer-pagenum').textContent = toArabicDigits(p);
