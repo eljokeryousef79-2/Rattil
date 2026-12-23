@@ -618,17 +618,23 @@
 
       /* Mushaf page typography: clean edge-to-edge warm paper matching reference phone screenshot */
       .mushaf-clean-page {
-        padding: 16px 14px 20px !important;
+        padding: 12px 12px 14px !important;
         border-radius: 0 !important;
         border: none !important;
         box-shadow: none !important;
       }
       #mushaf-page-content {
-        font-size: 20.5px !important;
-        line-height: 2.26 !important;
+        font-size: clamp(16.5px, 4.4vw, 18.5px) !important;
+        line-height: 2.08 !important;
         text-align: justify !important;
         text-align-last: center !important;
-        word-spacing: -0.02em;
+        word-spacing: -0.04em;
+      }
+      .mushaf-ayah-rosette {
+        width: 1.18em !important;
+        height: 1.18em !important;
+        margin: 0 0.08em !important;
+        vertical-align: -0.22em !important;
       }
       .mushaf-surah-cartouche {
         margin: 10px auto 6px !important;
